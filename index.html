@@ -194,6 +194,26 @@
   const url = `https://source.unsplash.com/random/1920x1080/?${tag}&sig=${Math.floor(Math.random()*10000)}`;
 
   document.body.style.backgroundImage = `url('${url}')`;
+  <script>
+  async function loadSites() {
+    // Your JSON list hosted somewhere
+    const response = await fetch("https://yourusername.github.io/random‑sites/list.json");
+    const allSites = await response.json();
+
+    return allSites;
+  }
+
+  async function go() {
+    const loader = document.getElementById("loader");
+    loader.style.display = "block";
+
+    const sites = await loadSites();
+    const randomSite = sites[Math.floor(Math.random() * sites.length)];
+
+    window.location.href = randomSite;
+  }
+</script>
+
 </script>
 
 </body>
