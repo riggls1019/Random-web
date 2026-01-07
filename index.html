@@ -5,18 +5,38 @@
   <title>Random Forever</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
-    body {
+    html, body {
       margin: 0;
-      height: 100vh;
-      background: linear-gradient(135deg, #0f172a, #020617);
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: system-ui, sans-serif;
+      color: white;
+      overflow: hidden;
+      transition: background 1s ease;
+    }
+
+    body {
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: system-ui, sans-serif;
-      color: white;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .overlay {
+      position: absolute;
+      top:0; left:0;
+      width:100%;
+      height:100%;
+      background: rgba(0,0,0,0.45);
+      z-index:0;
     }
 
     .card {
+      position: relative;
+      z-index: 1;
       background: rgba(255,255,255,0.08);
       backdrop-filter: blur(14px);
       padding: 40px;
@@ -78,6 +98,8 @@
 </head>
 <body>
 
+<div class="overlay"></div>
+
 <div class="card">
   <h1>Random Forever</h1>
   <p>One click. Anywhere.</p>
@@ -92,11 +114,11 @@
   <button onclick="go()">Take me somewhere</button>
   <div class="loader" id="loader">Finding a place…</div>
 
-  <footer>Direct public websites only · No redirects</footer>
+  <footer>Direct public websites only · SFW images</footer>
 </div>
 
 <script>
-  // Huge curated pool of safe, public websites (direct links only)
+  // Random websites pool
   const links = {
     any: [
       "https://en.wikipedia.org/wiki/Special:Random",
@@ -161,11 +183,17 @@
 
     document.getElementById("loader").style.display = "block";
 
-    // small delay to show loader
     setTimeout(() => {
       window.location.href = choice; // DIRECT link
     }, 400);
   }
+
+  // Random SFW background image
+  const tags = ["nature","city","abstract","technology","space","animals","landscape","ocean","mountains"];
+  const tag = tags[Math.floor(Math.random() * tags.length)];
+  const url = `https://source.unsplash.com/random/1920x1080/?${tag}&sig=${Math.floor(Math.random()*10000)}`;
+
+  document.body.style.backgroundImage = `url('${url}')`;
 </script>
 
 </body>
