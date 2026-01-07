@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Forever</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: system-ui, sans-serif;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      text-align: center;
+      width: 320px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    p {
+      opacity: 0.8;
+      margin-bottom: 25px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 18px;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(168,85,247,0.5);
+    }
+
+    .loader {
+      margin-top: 15px;
+      display: none;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 11px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Random Forever</h1>
+  <p>One click. Anywhere.</p>
+
+  <select id="category">
+    <option value="any">🌍 Anything</option>
+    <option value="edu">📚 Educational</option>
+    <option value="fun">🎉 Fun</option>
+    <option value="weird">👁 Weird</option>
+  </select>
+
+  <button onclick="go()">Take me somewhere</button>
+  <div class="loader" id="loader">Finding a place…</div>
+
+  <footer>Direct public websites only · No redirects</footer>
+</div>
+
+<script>
+  // Huge curated pool of safe, public websites (direct links only)
+  const links = {
+    any: [
+      "https://en.wikipedia.org/wiki/Special:Random",
+      "https://www.wikihow.com/Special:Randomizer",
+      "https://www.boredpanda.com/",
+      "https://www.nationalgeographic.com/",
+      "https://www.imdb.com/",
+      "https://www.stackoverflow.com/",
+      "https://www.goodreads.com/",
+      "https://www.reddit.com/",
+      "https://www.khanacademy.org/",
+      "https://www.openstreetmap.org/",
+      "https://www.coursera.org/",
+      "https://www.mozilla.org/en-US/",
+      "https://www.howstuffworks.com/",
+      "https://www.history.com/",
+      "https://www.scientificamerican.com/",
+      "https://www.brainpickings.org/",
+      "https://www.lifehacker.com/",
+      "https://www.gutenberg.org/",
+      "https://www.npr.org/",
+      "https://www.mentalfloss.com/",
+      "https://www.coolmathgames.com/",
+      "https://www.geoguessr.com/",
+      "https://www.theuselessweb.com/",
+      "https://pointerpointer.com/",
+      "https://www.bouncingdvdlogo.com/",
+      "https://longdogechallenge.com/",
+      "https://thatsthefinger.com/",
+      "https://heeeeeeeey.com/"
+    ],
+    edu: [
+      "https://en.wikipedia.org/wiki/Special:Random",
+      "https://www.wikihow.com/Special:Randomizer",
+      "https://www.khanacademy.org/",
+      "https://www.coursera.org/",
+      "https://www.gutenberg.org/",
+      "https://www.nationalgeographic.com/",
+      "https://www.history.com/",
+      "https://www.scientificamerican.com/",
+      "https://www.brainpickings.org/"
+    ],
+    fun: [
+      "https://www.boredpanda.com/",
+      "https://www.coolmathgames.com/",
+      "https://www.geoguessr.com/",
+      "https://www.theuselessweb.com/",
+      "https://pointerpointer.com/",
+      "https://www.bouncingdvdlogo.com/"
+    ],
+    weird: [
+      "https://longdogechallenge.com/",
+      "https://thatsthefinger.com/",
+      "https://heeeeeeeey.com/"
+    ]
+  };
+
+  function go() {
+    const category = document.getElementById("category").value;
+    const pool = links[category];
+    const choice = pool[Math.floor(Math.random() * pool.length)];
+
+    document.getElementById("loader").style.display = "block";
+
+    // small delay to show loader
+    setTimeout(() => {
+      window.location.href = choice; // DIRECT link
+    }, 400);
+  }
+</script>
+
+</body>
+</html>
